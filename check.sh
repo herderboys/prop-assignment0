@@ -5,6 +5,7 @@
 #   ./check.sh 1        same for program1.txt / parsetree1.txt (Grammar 1)
 #   ./check.sh FILE     run on any input file, print the output (no comparison)
 #   ./check.sh test     compile and run the JUnit tests in test/
+#   ./check.sh tokens [FILE]  run only the Tokenizer on FILE (default data/program2.txt), list the lexemes
 set -u
 cd "$(dirname "$0")"
 
@@ -29,6 +30,12 @@ run() {  # run <input> <output>
 }
 
 case "${1:-2}" in
+    tokens)
+        # Compiles without Program.java, so this works before the Parser exists.
+        rm -rf out && mkdir -p out
+        javac -d out $(find src tools -name '*.java' ! -name Program.java) || exit 1
+        java -cp out prop.assignment0.TokenDump "${2:-data/program2.txt}"
+        ;;
     test)
         compile with-tests
         java -jar "$JUNIT_JAR" execute --class-path out --scan-class-path --disable-banner
