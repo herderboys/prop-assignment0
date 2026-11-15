@@ -16,7 +16,9 @@ public class Parser implements IParser {
 
     @Override
     public INode parse() throws IOException, TokenizerException, ParserException {
-        return parseBlock();
+        INode root = parseBlock();
+        expect(Token.EOF);
+        return root;
     }
 
     @Override
@@ -30,7 +32,6 @@ public class Parser implements IParser {
         Lexeme leftCurly = expect(Token.LEFT_CURLY);
         StatementsNode stmtsNode = parseStatements();
         Lexeme rightCurly = expect(Token.RIGHT_CURLY);
-
         return new BlockNode(leftCurly, stmtsNode, rightCurly);
     }
 
@@ -96,7 +97,7 @@ public class Parser implements IParser {
                 Lexeme id = tokenizer.current();
                 advance();
                 return new FactorNode(null, id, null, null, null);
-                
+
             case Token.LEFT_PAREN:
                 Lexeme leftParen = tokenizer.current();
                 advance();
@@ -105,9 +106,9 @@ public class Parser implements IParser {
                 return new FactorNode(null, null, leftParen, exprNode, rightParen);
 
             default:
-                throw new ParserException("Expected '" + Token.INT_LIT + "', '" + 
-                                        Token.IDENT + "', '" + Token.LEFT_PAREN + 
-                                        "' but found '" + currentToken + "'");
+                throw new ParserException("Expected '" + Token.INT_LIT + "', '" +
+                        Token.IDENT + "', '" + Token.LEFT_PAREN +
+                        "' but found '" + currentToken + "'");
         }
     }
 
