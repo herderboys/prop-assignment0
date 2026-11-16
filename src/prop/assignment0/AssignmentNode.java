@@ -20,13 +20,22 @@ public class AssignmentNode implements INode {
     @Override
     @SuppressWarnings("unchecked")
     public Object evaluate(Object[] args) throws Exception {
-        Double exprVal = (Double)exprNode.evaluate(args);
+        Double exprVal = (Double) exprNode.evaluate(args);
 
         // unpacking map from Blocknode
         Map<String, Double> variables = (Map<String, Double>) args[0];
-        variables.put((String)id.value(), exprVal);
+        variables.put((String) id.value(), exprVal);
 
-        return (String)id.value() + " = " + exprVal + "\n";
+        // got some floating point rounding error
+        // so I round the exprVal before returning it
+        Double shown = exprVal;
+
+        // round can't handle infinity, only round if finite
+        if (Double.isFinite(shown)) {
+            shown = Math.round(exprVal * 1e10) / 1e10;
+        }
+
+        return (String) id.value() + " = " + shown + "\n";
     }
 
     @Override

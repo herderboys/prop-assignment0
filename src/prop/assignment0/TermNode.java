@@ -13,10 +13,22 @@ public class TermNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
-        if (operator == null) {
-            return factorNode.evaluate(args);
+        Double result = (Double) factorNode.evaluate(args);
+        TermNode current = this;
+
+        while (current.operator != null) {
+            TermNode next = current.termNode;
+            Double value = (Double) next.factorNode.evaluate(args);
+
+            if (current.operator.token() == Token.MULT_OP) {
+                result *= value;
+
+            } else {
+                result /= value;
+            }
+            current = next;
         }
-        return null;
+        return result;
     }
 
     @Override

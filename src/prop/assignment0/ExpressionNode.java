@@ -13,10 +13,22 @@ public class ExpressionNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
-        if (operator == null) {
-            return termNode.evaluate(args);
+        Double result = (Double) termNode.evaluate(args);
+        ExpressionNode current = this;
+
+        while (current.operator != null) {
+            ExpressionNode next = current.exprNode;
+            Double value = (Double) next.termNode.evaluate(args);
+
+            if (current.operator.token() == Token.ADD_OP) {
+                result += value;
+
+            } else {
+                result -= value;
+            }
+            current = next;
         }
-        return null;
+        return result;
     }
 
     @Override
