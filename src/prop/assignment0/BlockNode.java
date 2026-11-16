@@ -27,10 +27,8 @@ public class BlockNode implements INode {
         NodeUtil.line(builder, tabs, "BlockNode");
         NodeUtil.line(builder, tabs, leftCurly);
 
-        if (statementsNode != null) {
-            statementsNode.buildString(builder, tabs + 1);
+        statementsNode.buildString(builder, tabs + 1);
 
-        }
         NodeUtil.line(builder, tabs, rightCurly);
     }
 }

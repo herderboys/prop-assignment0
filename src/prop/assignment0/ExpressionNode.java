@@ -16,6 +16,7 @@ public class ExpressionNode implements INode {
         Double result = (Double) termNode.evaluate(args);
         ExpressionNode current = this;
 
+        // looping instead of recursing because of left associativity
         while (current.operator != null) {
             ExpressionNode next = current.exprNode;
             Double value = (Double) next.termNode.evaluate(args);

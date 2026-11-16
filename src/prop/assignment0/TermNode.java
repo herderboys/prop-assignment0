@@ -16,6 +16,7 @@ public class TermNode implements INode {
         Double result = (Double) factorNode.evaluate(args);
         TermNode current = this;
 
+        // looping instead of recursing because of left associativity
         while (current.operator != null) {
             TermNode next = current.termNode;
             Double value = (Double) next.factorNode.evaluate(args);

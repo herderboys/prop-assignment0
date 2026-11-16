@@ -30,8 +30,9 @@ public class AssignmentNode implements INode {
         // so I round the exprVal before returning it
         Double shown = exprVal;
 
-        // round can't handle infinity, only round if finite
-        if (Double.isFinite(shown)) {
+        // math.round returns a long, so exprVal * 1e10 must fit in one
+        // larger values, infinity and NaN are printed unrounded
+        if (Math.abs(exprVal) < 1e8) {
             shown = Math.round(exprVal * 1e10) / 1e10;
         }
 

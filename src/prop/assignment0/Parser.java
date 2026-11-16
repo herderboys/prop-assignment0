@@ -88,17 +88,17 @@ public class Parser implements IParser {
     private FactorNode parseFactor() throws IOException, TokenizerException, ParserException {
         switch (currentToken) {
 
-            case Token.INT_LIT:
+            case INT_LIT:
                 Lexeme integer = tokenizer.current();
                 advance();
                 return new FactorNode(integer, null, null, null, null);
 
-            case Token.IDENT:
+            case IDENT:
                 Lexeme id = tokenizer.current();
                 advance();
                 return new FactorNode(null, id, null, null, null);
 
-            case Token.LEFT_PAREN:
+            case LEFT_PAREN:
                 Lexeme leftParen = tokenizer.current();
                 advance();
                 ExpressionNode exprNode = parseExpression();

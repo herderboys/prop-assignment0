@@ -84,16 +84,16 @@ public class Tokenizer implements ITokenizer {
                 break;
 
             default:
-                if (currentChar >= '0' && currentChar <= '9') {
+                // int = (1..9)(0..9)* according to Grammar 2
+                if (currentChar >= '1' && currentChar <= '9') {
                     current = readInteger();
-                }
-
-                else if (currentChar >= 'a' && currentChar <= 'z') {
+                } else if (currentChar >= 'a' && currentChar <= 'z') {
                     current = readIdentifier();
+                } else if (currentChar == '0') {
+                    throw new TokenizerException("Int can't start with 0");
                 } else {
-                    throw new TokenizerException("Not a valid token.");
+                    throw new TokenizerException("Not a valid token: " + currentChar);
                 }
-
         }
     }
 
