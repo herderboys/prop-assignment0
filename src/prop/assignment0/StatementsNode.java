@@ -14,7 +14,7 @@ public class StatementsNode implements INode {
         if (assignNode == null) {
             return "";
         }
-        return (String)assignNode.evaluate(args) + stmtsNode.evaluate(args);     
+        return (String)assignNode.evaluate(args) + stmtsNode.evaluate(args);
     }
 
     @Override
