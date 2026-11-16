@@ -1,5 +1,7 @@
 package prop.assignment0;
 
+import java.util.Map;
+
 public class AssignmentNode implements INode {
     private final Lexeme id;
     private final Lexeme assignOperator;
@@ -11,12 +13,20 @@ public class AssignmentNode implements INode {
         this.assignOperator = assignOperator;
         this.exprNode = exprNode;
         this.semiColon = semiColon;
-
     }
 
+    // args[0] will always be a map, since BlockNode passes it down
+    // that's why unchecked warning is suppressed
     @Override
+    @SuppressWarnings("unchecked")
     public Object evaluate(Object[] args) throws Exception {
-        return null;
+        Double exprVal = (Double)exprNode.evaluate(args);
+
+        // unpacking map from Blocknode
+        Map<String, Double> variables = (Map<String, Double>) args[0];
+        variables.put((String)id.value(), exprVal);
+
+        return (String)id.value() + " = " + exprVal + "\n";
     }
 
     @Override

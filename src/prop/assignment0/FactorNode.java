@@ -1,5 +1,7 @@
 package prop.assignment0;
 
+import java.util.Map;
+
 public class FactorNode implements INode {
     private final Lexeme integer;
     private final Lexeme id;
@@ -8,7 +10,7 @@ public class FactorNode implements INode {
     private final Lexeme rightParen;
 
     public FactorNode(Lexeme integer, Lexeme id, Lexeme leftParen,
-                        ExpressionNode exprNode, Lexeme rightParen) {
+            ExpressionNode exprNode, Lexeme rightParen) {
 
         this.integer = integer;
         this.id = id;
@@ -17,9 +19,24 @@ public class FactorNode implements INode {
         this.rightParen = rightParen;
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public Object evaluate(Object[] args) throws Exception {
-        return null;
+        if (integer != null) {
+            return integer.value();
+        }
+
+        Map<String, Double> variables = (Map<String, Double>) args[0];
+
+        if (id != null) {
+            return variables.getOrDefault(id.value(), 0.0);
+        }
+
+        if (leftParen != null) {
+            return exprNode.evaluate(args);
+        }
+
+        throw new IllegalStateException("Factor is not valid");
     }
 
     @Override

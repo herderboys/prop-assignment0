@@ -11,7 +11,10 @@ public class StatementsNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
-        return null;
+        if (assignNode == null) {
+            return "";
+        }
+        return (String)assignNode.evaluate(args) + stmtsNode.evaluate(args);     
     }
 
     @Override

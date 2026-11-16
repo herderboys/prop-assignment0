@@ -13,6 +13,9 @@ public class ExpressionNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
+        if (operator == null) {
+            return termNode.evaluate(args);
+        }
         return null;
     }
 

@@ -13,6 +13,9 @@ public class TermNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
+        if (operator == null) {
+            return factorNode.evaluate(args);
+        }
         return null;
     }
 

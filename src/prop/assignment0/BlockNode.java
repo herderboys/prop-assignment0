@@ -1,5 +1,8 @@
 package prop.assignment0;
 
+import java.util.Map;
+import java.util.HashMap;
+
 public class BlockNode implements INode {
     private final Lexeme leftCurly;
     private final StatementsNode statementsNode;
@@ -13,7 +16,10 @@ public class BlockNode implements INode {
 
     @Override
     public Object evaluate(Object[] args) throws Exception {
-        return null;
+        Map<String, Double> variables = new HashMap<>();
+        Object[] context = new Object[] { variables };
+
+        return statementsNode.evaluate(context);
     }
 
     @Override
