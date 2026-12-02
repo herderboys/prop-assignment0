@@ -1,10 +1,35 @@
-# PROP Assignment 0 – Syntax and Parsing
+# Tokenizer, parser and interpreter for a tiny language
 
-Interpreter (tokenizer, parser, evaluator) in Java for Grammar 2 (target grade: A).
+Assignment 0 in PROP (Programming Paradigms) at DSV, Stockholm University, fall 2026.
 
-- `src/prop/assignment0/` – handed-out code (unchanged) and own code
-- `test/prop/assignment0/` – JUnit 5 tests
-- `data/` – example input and expected output
-- `tools/` – development helpers, not part of the solution (`./check.sh tokens [file]` lists the Tokenizer's lexemes)
-- `./check.sh` – build, run on `data/program2.txt`, compare with `data/parsetree2.txt`
-  (`./check.sh 1` for Grammar 1, `./check.sh <file>` for any input, `./check.sh test` for JUnit)
+The program reads a small block of assignments like
+
+```
+{ a = 1 * 2 + (3 - 4) / 5;
+  b = 4 - 3 - a + 6 / 5 / 2;
+  c = b + a; }
+```
+
+prints the parse tree, and then evaluates it:
+
+```
+a = 1.8
+b = -0.2
+c = 1.6
+```
+
+It's split into the usual three steps. `Tokenizer` turns characters into lexemes, `Parser` is a recursive-descent parser (one method per grammar rule) that builds the tree out of node classes, and each node has an `evaluate` method that computes the values, keeping variables in a map as it goes.
+
+The grammar is right-recursive (`expr = term [('+' | '-') expr]`), which would make `4 - 3 - a` evaluate as `4 - (3 - a)` if you just followed the tree. `ExpressionNode` and `TermNode` walk the chain in a loop instead, so subtraction and division come out left-associative like they should.
+
+The interfaces, `Scanner`, `Lexeme`, `Token` and `Program` were handed out with the assignment. The rest is mine.
+
+## Running it
+
+Needs a JDK (I used 24).
+
+```
+./check.sh             # build, run data/program2.txt, diff against the expected output
+./check.sh some/file   # run on any input file
+./check.sh tokens      # just print what the tokenizer produces
+```
